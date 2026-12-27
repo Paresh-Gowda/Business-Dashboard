@@ -3,465 +3,520 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080d1b" />
-    <title>Sales Intelligence Dashboard</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#f3f6fc" />
+    <title>Cognitive Capital</title>
+
+    <script>
+      try {
+        if (localStorage.getItem("cc-theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+
     <link rel="stylesheet" href="styles.css" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"
+    ></script>
+    <script defer src="script.js"></script>
   </head>
+
   <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#overview" aria-label="Cognitive Capital home">
-          <span class="brand-mark">
-            <svg viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M7 27 15 11l6 12 5-8 7 12" />
-              <path d="M7 32h26" />
-              <circle cx="15" cy="11" r="2" />
-              <circle cx="26" cy="15" r="2" />
-            </svg>
-          </span>
-          <span>
-            <b> Cognitive<span>Capital</span> </b>
-            <small>SALES INTELLIGENCE</small>
-          </span>
+    <a class="skip" href="#main">Skip to dashboard</a>
+
+    <!-- SVG Icons -->
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="logo" viewBox="0 0 24 24">
+        <path d="M3 18 9 5l4.5 8L17 8l4 10M3 21h18" />
+      </symbol>
+
+      <symbol id="grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1.5" />
+        <rect x="14" y="3" width="7" height="7" rx="1.5" />
+        <rect x="3" y="14" width="7" height="7" rx="1.5" />
+        <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </symbol>
+
+      <symbol id="trend" viewBox="0 0 24 24">
+        <path d="m3 17 6-6 4 4 8-8m-6 0h6v6" />
+      </symbol>
+
+      <symbol id="box" viewBox="0 0 24 24">
+        <path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm0 10 9-5M12 13 3 8m9 5v8" />
+      </symbol>
+
+      <symbol id="users" viewBox="0 0 24 24">
+        <circle cx="10" cy="7" r="4" />
+        <path
+          d="M4 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m4 0v-2a4 4 0 0 0-3-4M15 3a4 4 0 0 1 0 8"
+        />
+      </symbol>
+
+      <symbol id="return" viewBox="0 0 24 24">
+        <path d="m8 3-5 5 5 5M3 8h12a6 6 0 0 1 0 12" />
+      </symbol>
+
+      <symbol id="menu" viewBox="0 0 24 24">
+        <path d="M4 6h16M4 12h16M4 18h16" />
+      </symbol>
+
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </symbol>
+
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z" />
+      </symbol>
+
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path
+          d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"
+        />
+      </symbol>
+
+      <symbol id="download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </symbol>
+
+      <symbol id="calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2" />
+        <path d="M8 3v4m8-4v4M3 10h18" />
+      </symbol>
+
+      <symbol id="filter" viewBox="0 0 24 24">
+        <path d="M4 7h5m4 0h7M4 17h10m4 0h2" />
+        <circle cx="11" cy="7" r="2" />
+        <circle cx="16" cy="17" r="2" />
+      </symbol>
+
+      <symbol id="reset" viewBox="0 0 24 24">
+        <path d="M3 12a9 9 0 1 0 3-7L3 8m0-5v5h5" />
+      </symbol>
+
+      <symbol id="chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+
+      <symbol id="rupee" viewBox="0 0 24 24">
+        <path d="M6 5h12M6 9h12M8 5c8 0 8 8 0 8H6l10 7" />
+      </symbol>
+
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M5 8h14l1 13H4L5 8Zm4 0V6a3 3 0 0 1 6 0v2" />
+      </symbol>
+
+      <symbol id="percent" viewBox="0 0 24 24">
+        <path d="m5 19 14-14" />
+        <circle cx="7" cy="7" r="2.5" />
+        <circle cx="17" cy="17" r="2.5" />
+      </symbol>
+
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M12 19V5m-6 6 6-6 6 6" />
+      </symbol>
+    </svg>
+
+    <button
+      class="overlay"
+      id="overlay"
+      aria-label="Close navigation"
+      hidden
+    ></button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-mark">
+          <svg aria-hidden="true"><use href="#logo" /></svg>
+        </span>
+
+        <span>
+          <b>Cognitive<span>Capital</span></b>
+          <small>Sales intelligence</small>
+        </span>
+      </a>
+
+      <p class="nav-label">Workspace</p>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#overview" aria-current="location">
+          <svg aria-hidden="true"><use href="#grid" /></svg>
+          Overview
         </a>
-        <div class="side-label">WORKSPACE</div>
-        <nav class="nav-list">
-          <a class="nav-item active" href="#overview">
-            <span class="nav-icon">◫</span>
-            Overview <span class="nav-dot"></span>
-          </a>
-          <a class="nav-item" href="#revenue">
-            <span class="nav-icon">⌁</span>
-            Revenue analytics
-          </a>
-          <a class="nav-item" href="#products">
-            <span class="nav-icon">▦</span>
-            Product insights
-          </a>
-          <a class="nav-item" href="#customers">
-            <span class="nav-icon">◎</span>
-            Customer segments
-          </a>
-          <a class="nav-item" href="#returns">
-            <span class="nav-icon">↗</span>
-            Returns & risk
-          </a>
-        </nav>
-        <div class="sidebar-bottom">
-          <div class="status-card">
-            <span class="status-light"></span>
-            <div>
-              <b>Dashboard ready</b>
-              <small>Interactive preview</small>
-            </div>
-          </div>
-          <div class="profile">
-            <div class="avatar">CC</div>
-            <div>
-              <b>Analytics workspace</b>
-              <small>Sales & Business</small>
-            </div>
-            <span class="profile-menu">•••</span>
+
+        <a href="#revenue">
+          <svg aria-hidden="true"><use href="#trend" /></svg>
+          Revenue analytics
+        </a>
+
+        <a href="#products">
+          <svg aria-hidden="true"><use href="#box" /></svg>
+          Product insights
+        </a>
+
+        <a href="#customers">
+          <svg aria-hidden="true"><use href="#users" /></svg>
+          Customer segments
+        </a>
+
+        <a href="#returns">
+          <svg aria-hidden="true"><use href="#return" /></svg>
+          Returns &amp; risk
+        </a>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="source">
+          <b>Dataset preview</b>
+          <p>Explore the preview or download the linked sales workbook.</p>
+          <button id="sideExport">Download data <span>↗</span></button>
+        </div>
+
+        <div class="profile">
+          <span>CC</span>
+          <div>
+            <b>Analytics workspace</b>
+            <small>Business performance</small>
           </div>
         </div>
-      </aside>
-      <main class="main-content" id="overview">
-        <header class="topbar">
-          <div class="breadcrumbs">
-            <span>Workspace</span>
-            <span class="crumb-slash">/</span>
-            <b>Sales overview</b>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="top-left">
+          <button
+            class="icon-btn mobile-menu"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <svg aria-hidden="true"><use href="#menu" /></svg>
+          </button>
+
+          <div class="breadcrumb">
+            <span>Workspace /</span>
+            <b id="breadcrumb">Overview</b>
           </div>
-          <div class="top-actions">
-            <span class="updated">
-              <i></i>
-              Dashboard preview
-            </span>
-            <button
-              class="icon-button"
-              id="themeToggle"
-              aria-label="Toggle light theme"
-              title="Toggle theme"
-            >
-              ◐
-            </button>
-            <button class="export-button" id="exportBtn">
-              <span>↓</span>
-              Export dataset
-            </button>
-          </div>
-        </header>
-        <section class="page-heading">
+        </div>
+
+        <div class="actions">
+          <span class="status"> <i></i> Preview data </span>
+
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Switch to dark theme"
+          >
+            <svg aria-hidden="true"><use href="#moon" /></svg>
+          </button>
+
+          <button class="primary" id="exportBtn">
+            <svg aria-hidden="true"><use href="#download" /></svg>
+            <span>Export dataset</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- Heading -->
+        <section class="page-heading" id="overview">
           <div>
-            <div class="eyebrow">
-              <span class="eyebrow-line"></span>
-              BUSINESS PERFORMANCE
-            </div>
-            <h1>Sales <span>Overview</span></h1>
+            <h1>Sales overview<span>.</span></h1>
             <p>
-              Understand performance, discover patterns, and make smarter
-              decisions.
+              Track revenue, profitability and the performance of your business.
             </p>
           </div>
-          <div class="heading-right">
-            <div class="date-chip">
-              <span class="calendar-icon">▦</span>
-              <span>
-                <small>REPORTING PERIOD</small>
-                <b>2024 — 2026</b>
-              </span>
-              <span class="chevron">⌄</span>
+
+          <div class="period">
+            <svg aria-hidden="true"><use href="#calendar" /></svg>
+
+            <div>
+              <small>Reporting period</small>
+              <b id="period">2024 – 2026</b>
             </div>
           </div>
         </section>
-        <section class="filter-bar glass-panel" aria-label="Dashboard filters">
-          <div class="filter-heading">
-            <span class="filter-symbol">☷</span>
-            <span>
+
+        <!-- Filters -->
+        <section class="filter-panel" aria-label="Dashboard filters">
+          <div class="filter-head">
+            <button
+              id="filterToggle"
+              class="plain"
+              aria-expanded="true"
+              aria-controls="filters"
+            >
+              <svg aria-hidden="true"><use href="#filter" /></svg>
               <b>Filters</b>
-              <small>Refine your view</small>
-            </span>
+              <span id="filterCount" hidden>0</span>
+              <svg class="chevron" aria-hidden="true">
+                <use href="#chevron" />
+              </svg>
+            </button>
+
+            <button class="plain muted" id="resetFilters">
+              <svg aria-hidden="true"><use href="#reset" /></svg>
+              Reset filters
+            </button>
           </div>
-          <label class="filter-control">
-            <span>Year</span>
-            <select id="yearFilter">
-              <option value="all">All years</option>
-              <option>2024</option>
-              <option>2025</option>
-              <option>2026</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>Region</span>
-            <select id="regionFilter">
-              <option value="all">All regions</option>
-              <option>North</option>
-              <option>West</option>
-              <option>East</option>
-              <option>South</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>Category</span>
-            <select id="categoryFilter">
-              <option value="all">All categories</option>
-              <option>Electronics</option>
-              <option>Home & Kitchen</option>
-              <option>Sports</option>
-              <option>Fashion</option>
-              <option>Beauty</option>
-              <option>Books</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>Customer segment</span>
-            <select id="segmentFilter">
-              <option value="all">All segments</option>
-              <option>Consumer</option>
-              <option>Corporate</option>
-              <option>Small Business</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>Payment method</span>
-            <select id="paymentFilter">
-              <option value="all">All methods</option>
-              <option>Cash</option>
-              <option>Net Banking</option>
-              <option>Card</option>
-              <option>UPI</option>
-            </select>
-          </label>
-          <label class="filter-control">
-            <span>Sales channel</span>
-            <select id="salesChannelFilter">
-              <option value="all">All channels</option>
-              <option>In-Store</option>
-              <option>Mobile App</option>
-              <option>Online</option>
-            </select>
-          </label>
-          <button
-            class="reset-button"
-            id="resetFilters"
-            title="Reset all filters"
-          >
-            ↺
-          </button>
+
+          <div class="filters" id="filters"></div>
         </section>
-        <div class="filter-note" id="filterNote">
-          <span class="note-pulse"></span>
-          Showing all available sales data
-          <span class="preview-note"
-            >Preview interface · export the linked dataset</span
-          >
+
+        <div class="filter-note" role="status">
+          <b id="filterSummary">All preview data shown.</b>
+          <span>Filters preview selections; chart values are fixed.</span>
         </div>
-        <section class="kpi-grid" aria-label="Key performance indicators">
-          <article class="kpi-card accent-cyan">
-            <div class="kpi-top">
-              <span class="kpi-label">TOTAL REVENUE</span>
-              <span class="kpi-icon">₹</span>
-            </div>
-            <div class="kpi-value" data-value="revenue">
-              ₹218.26<span>M</span>
-            </div>
-            <div class="kpi-bottom">
-              <span class="kpi-caption">Net sales generated</span>
-              <span class="sparkline cyan">▁▂▃▂▄▅▄▆</span>
-            </div>
-            <div class="kpi-glow"></div>
-          </article>
-          <article class="kpi-card accent-violet">
-            <div class="kpi-top">
-              <span class="kpi-label">TOTAL PROFIT</span>
-              <span class="kpi-icon">↗</span>
-            </div>
-            <div class="kpi-value" data-value="profit">
-              ₹49.25<span>M</span>
-            </div>
-            <div class="kpi-bottom">
-              <span class="kpi-caption">Profit earned</span>
-              <span class="sparkline violet">▂▃▂▄▃▅▆▅</span>
-            </div>
-            <div class="kpi-glow"></div>
-          </article>
-          <article class="kpi-card accent-blue">
-            <div class="kpi-top">
-              <span class="kpi-label">TOTAL ORDERS</span>
-              <span class="kpi-icon">▤</span>
-            </div>
-            <div class="kpi-value" data-value="orders">5,000<span>+</span></div>
-            <div class="kpi-bottom">
-              <span class="kpi-caption">Distinct order IDs</span>
-              <span class="sparkline blue">▂▂▄▃▅▄▆▇</span>
-            </div>
-            <div class="kpi-glow"></div>
-          </article>
-          <article class="kpi-card accent-pink">
-            <div class="kpi-top">
-              <span class="kpi-label">PROFIT MARGIN</span>
-              <span class="kpi-icon">％</span>
-            </div>
-            <div class="kpi-value" data-value="margin">22.56<span>%</span></div>
-            <div class="kpi-bottom">
-              <span class="kpi-caption">Profit / net sales</span>
-              <span class="sparkline pink">▃▄▃▅▄▆▅▆</span>
-            </div>
-            <div class="kpi-glow"></div>
-          </article>
-          <article class="kpi-card accent-green">
-            <div class="kpi-top">
-              <span class="kpi-label">UNIQUE CUSTOMERS</span>
-              <span class="kpi-icon">◎</span>
-            </div>
-            <div class="kpi-value" data-value="customers">1,001</div>
-            <div class="kpi-bottom">
-              <span class="kpi-caption">Distinct customers</span>
-              <span class="sparkline green">▂▃▃▄▅▄▆▇</span>
-            </div>
-            <div class="kpi-glow"></div>
-          </article>
-        </section>
-        <section class="charts-grid">
-          <article class="panel chart-panel trend-panel" id="revenue">
-            <div class="panel-header">
-              <div>
-                <div class="panel-kicker">REVENUE PERFORMANCE</div>
-                <h2>Monthly revenue trend</h2>
-                <p>Revenue alongside the sales target</p>
-              </div>
-              <button class="more-button" aria-label="More chart options">
-                •••
-              </button>
-            </div>
-            <div class="chart-legend">
-              <span>
-                <i class="legend-dot cyan-dot"></i>
-                Net revenue
-              </span>
-              <span>
-                <i class="legend-dot violet-dot"></i>
-                Sales target
-              </span>
-            </div>
-            <div class="chart-area trend-chart">
-              <canvas
-                id="trendChart"
-                aria-label="Monthly revenue trend chart"
-              ></canvas>
-            </div>
-          </article>
-          <article class="panel chart-panel region-panel">
-            <div class="panel-header">
-              <div>
-                <div class="panel-kicker">GEOGRAPHIC MIX</div>
-                <h2>Revenue by region</h2>
-                <p>Regional sales contribution</p>
-              </div>
-              <span class="panel-icon">⌖</span>
-            </div>
-            <div class="chart-area region-chart">
-              <canvas
-                id="regionChart"
-                aria-label="Revenue by region chart"
-              ></canvas>
-            </div>
-            <div class="panel-foot">
-              <span>Highest contribution</span>
-              <b>
-                North <i>·</i>
-                ₹60M
-              </b>
-            </div>
-          </article>
-          <article class="panel chart-panel target-panel">
-            <div class="panel-header">
-              <div>
-                <div class="panel-kicker">PLAN VS ACTUAL</div>
-                <h2>Revenue vs sales target</h2>
-                <p>Annual comparison</p>
-              </div>
-              <button class="more-button" aria-label="More chart options">
-                •••
-              </button>
-            </div>
-            <div class="chart-area target-chart">
-              <canvas
-                id="targetChart"
-                aria-label="Revenue and target chart"
-              ></canvas>
-            </div>
-          </article>
-          <article class="panel chart-panel category-panel">
-            <div class="panel-header">
-              <div>
-                <div class="panel-kicker">PRODUCT MIX</div>
-                <h2>Revenue by category</h2>
-                <p>Share of total net revenue</p>
-              </div>
-              <button class="more-button" aria-label="More chart options">
-                •••
-              </button>
-            </div>
-            <div class="category-content">
-              <div class="donut-wrap">
-                <canvas
-                  id="categoryChart"
-                  aria-label="Revenue by category doughnut chart"
-                ></canvas>
-                <div class="donut-center">
-                  <b>₹218.3M</b>
-                  <span>Total revenue</span>
+
+        <!-- KPI Cards -->
+        <div class="section-head">
+          <h2>Performance at a glance</h2>
+          <span>All-time snapshot</span>
+        </div>
+
+        <section
+          class="kpis"
+          id="kpis"
+          aria-label="Key performance indicators"
+        ></section>
+
+        <!-- Revenue Analytics -->
+        <section class="analytics" id="revenue">
+          <div class="section-head">
+            <h2>Revenue analytics</h2>
+            <span>Revenue in ₹ millions</span>
+          </div>
+
+          <div class="chart-grid">
+            <article class="panel wide">
+              <header>
+                <div>
+                  <h3>Monthly revenue trend</h3>
+                  <p>Net revenue against sales target</p>
                 </div>
-              </div>
-              <div class="category-legend" id="categoryLegend"></div>
-            </div>
-          </article>
-          <article class="panel chart-panel products-panel" id="products">
-            <div class="panel-header">
-              <div>
-                <div class="panel-kicker">PRODUCT LEADERS</div>
-                <h2>Top 5 products by revenue</h2>
-                <p>Highest-performing products</p>
-              </div>
-              <span class="panel-icon">↗</span>
-            </div>
-            <div class="chart-area products-chart">
-              <canvas
-                id="productsChart"
-                aria-label="Top products by revenue chart"
-              ></canvas>
-            </div>
-          </article>
-          <article class="panel chart-panel margin-panel">
-            <div class="panel-header">
-              <div>
-                <div class="panel-kicker">PROFITABILITY</div>
-                <h2>Margin vs discount</h2>
-                <p>Product-level relationship</p>
-              </div>
-              <span class="panel-icon">⌁</span>
-            </div>
-            <div class="chart-area scatter-chart">
-              <canvas
-                id="scatterChart"
-                aria-label="Profit margin versus discount scatter chart"
-              ></canvas>
-            </div>
-            <div class="insight-strip">
-              <span class="insight-icon">✦</span>
-              <span>
-                <b>Insight to investigate</b>
-                <small
-                  >Review high-discount products with weaker margins.</small
-                >
-              </span>
-            </div>
-          </article>
-          <article class="panel chart-panel segment-panel" id="customers">
-            <div class="panel-header">
-              <div>
-                <div class="panel-kicker">CUSTOMER MIX</div>
-                <h2>Orders by segment</h2>
-                <p>Order distribution</p>
-              </div>
-              <span class="panel-icon">◎</span>
-            </div>
-            <div class="segment-content">
-              <div class="segment-donut">
+                <div class="series" id="trendLegend"></div>
+              </header>
+
+              <div class="chart trend-chart">
                 <canvas
-                  id="segmentChart"
-                  aria-label="Orders by customer segment chart"
+                  id="trendChart"
+                  role="img"
+                  aria-label="Monthly revenue and target line chart"
                 ></canvas>
-                <div class="donut-center">
-                  <b>5K</b>
-                  <span>Orders</span>
+              </div>
+            </article>
+
+            <article class="panel narrow">
+              <header>
+                <div>
+                  <h3>Revenue by region</h3>
+                  <p>Regional sales contribution</p>
                 </div>
+              </header>
+
+              <div class="chart region-chart">
+                <canvas
+                  id="regionChart"
+                  role="img"
+                  aria-label="Revenue by region"
+                ></canvas>
               </div>
-              <div class="segment-legend" id="segmentLegend"></div>
-            </div>
-          </article>
-          <article class="panel chart-panel returns-panel" id="returns">
-            <div class="panel-header">
-              <div>
-                <div class="panel-kicker">RETURNS & RISK</div>
-                <h2>Return cost by category</h2>
-                <p>Refund exposure across categories</p>
+
+              <div class="panel-foot">
+                Highest contribution
+                <b>North · ₹60.2M</b>
               </div>
-              <span class="panel-icon">↗</span>
-            </div>
-            <div class="chart-area returns-chart">
-              <canvas
-                id="returnsChart"
-                aria-label="Return cost by category chart"
-              ></canvas>
-            </div>
-            <div class="panel-foot">
-              <span>Largest return-cost category</span>
-              <b>Electronics</b>
-            </div>
-          </article>
+            </article>
+
+            <article class="panel">
+              <header>
+                <div>
+                  <h3>Revenue vs sales target</h3>
+                  <p>Annual comparison</p>
+                </div>
+                <div class="series" id="targetLegend"></div>
+              </header>
+
+              <div class="chart">
+                <canvas
+                  id="targetChart"
+                  role="img"
+                  aria-label="Annual revenue and target"
+                ></canvas>
+              </div>
+            </article>
+
+            <article class="panel">
+              <header>
+                <div>
+                  <h3>Revenue by category</h3>
+                  <p>Share of plotted net revenue</p>
+                </div>
+              </header>
+
+              <div class="donut-layout">
+                <div class="donut">
+                  <canvas
+                    id="categoryChart"
+                    role="img"
+                    aria-label="Revenue by product category"
+                  ></canvas>
+
+                  <div class="donut-center">
+                    <b id="categoryTotal">₹218.3M</b>
+                    <small>Plotted revenue</small>
+                  </div>
+                </div>
+
+                <div class="legend" id="categoryLegend"></div>
+              </div>
+            </article>
+          </div>
         </section>
-        <footer class="footer">
-          <span>
-            <span class="footer-mark">✦</span>
-            Cognitive Capital <span class="footer-divider">/</span>
-            Sales Intelligence
-          </span>
-          <span>Designed for clarity. Built for decisions.</span>
+
+        <!-- Product Analytics -->
+        <section class="analytics" id="products">
+          <div class="section-head">
+            <h2>Product insights</h2>
+          </div>
+
+          <div class="chart-grid">
+            <article class="panel">
+              <header>
+                <div>
+                  <h3>Top 5 products by revenue</h3>
+                  <p>Highest-performing products</p>
+                </div>
+              </header>
+
+              <div class="chart">
+                <canvas
+                  id="productsChart"
+                  role="img"
+                  aria-label="Top five products by revenue"
+                ></canvas>
+              </div>
+            </article>
+
+            <article class="panel">
+              <header>
+                <div>
+                  <h3>Margin vs discount</h3>
+                  <p>Product-level relationship</p>
+                </div>
+              </header>
+
+              <div class="chart scatter-chart">
+                <canvas
+                  id="scatterChart"
+                  role="img"
+                  aria-label="Profit margin and discount scatter chart"
+                ></canvas>
+              </div>
+
+              <p class="insight">
+                Review high-discount products with weaker margins.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <div class="bottom-grid">
+          <!-- Customer Segments -->
+          <section class="analytics" id="customers">
+            <div class="section-head">
+              <h2>Customer segments</h2>
+            </div>
+
+            <article class="panel">
+              <header>
+                <div>
+                  <h3>Orders by segment</h3>
+                  <p>Distribution of preview segment counts</p>
+                </div>
+              </header>
+
+              <div class="donut-layout">
+                <div class="donut">
+                  <canvas
+                    id="segmentChart"
+                    role="img"
+                    aria-label="Orders by customer segment"
+                  ></canvas>
+
+                  <div class="donut-center">
+                    <b id="segmentTotal">8,020</b>
+                    <small>Plotted counts</small>
+                  </div>
+                </div>
+
+                <div class="legend" id="segmentLegend"></div>
+              </div>
+
+              <p class="note">
+                Preview segment counts are not reconciled with distinct order
+                IDs.
+              </p>
+            </article>
+          </section>
+
+          <!-- Returns -->
+          <section class="analytics" id="returns">
+            <div class="section-head">
+              <h2>Returns &amp; risk</h2>
+            </div>
+
+            <article class="panel">
+              <header>
+                <div>
+                  <h3>Return cost by category</h3>
+                  <p>Refund exposure across categories</p>
+                </div>
+              </header>
+
+              <div class="chart">
+                <canvas
+                  id="returnsChart"
+                  role="img"
+                  aria-label="Return cost by product category"
+                ></canvas>
+              </div>
+
+              <div class="panel-foot">
+                Largest return-cost category
+                <b>Electronics</b>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+          <a class="footer-brand" href="#overview">
+            <span class="brand-mark">
+              <svg aria-hidden="true"><use href="#logo" /></svg>
+            </span>
+
+            <div>
+              <b>Cognitive Capital</b>
+              <small>Sales intelligence dashboard</small>
+            </div>
+          </a>
+
+          <span>© Paresh R. All rights reserved.</span>
+
+          <a class="back-top" href="#overview">
+            Back to top
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
         </footer>
       </main>
     </div>
-    <div class="toast" id="toast" role="status"></div>
-    <script src="script.js?v=20261013-dataset-export"></script>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </body>
 </html>
